@@ -1,11 +1,19 @@
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { once } from "node:events";
+import { createServer } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const suite = process.argv[2] || "all";
 if (!["all", "browser", "postman"].includes(suite)) throw Error("Unknown suite");
-const baseURL = "http://127.0.0.1:3174";
+// Refuse to test another process that is already using the test port.
+const host = "127.0.0.1";
+const port = 3174;
+const baseURL = `http://${host}:${port}`;
+const probe = createServer().listen(port, host);
+await once(probe, "listening");
+probe.close();
+await once(probe, "close");
 mkdirSync("reports", { recursive: true });
 function launch(...args) {
   return spawn(process.execPath, args, {
@@ -14,7 +22,7 @@ function launch(...args) {
   });
 }
 
-const server = launch("node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3174");
+const server = launch("node_modules/next/dist/bin/next", "start", "-H", host, "-p", String(port));
 const closed = once(server, "close");
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, () => { server.kill(); process.exitCode = 1; });

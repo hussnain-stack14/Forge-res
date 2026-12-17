@@ -251,7 +251,7 @@
               "  pm.expect(type).to.equal('text/html');",
               "  const $ = require('cheerio').load(pm.response.text());",
               "  const parse = require('url').parse;",
-              "  pm.expect($('#menu button').filter((_, el) => $(el).text().trim().startsWith('VIEW FULL MENU')).length).to.equal(1);",
+              "  pm.expect($('#menu button').filter((_, el) => $(el).find('span').first().text().trim() === 'VIEW FULL MENU').length).to.equal(1);",
               "});"
             ]
           }

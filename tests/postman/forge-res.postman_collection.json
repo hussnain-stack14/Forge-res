@@ -1,0 +1,653 @@
+{
+  "info": {
+    "name": "Forge-res HTTP acceptance tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-01: Home page availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R1; Positive; Priority: High; Source: TC-01\n\nTest data\n\nGET {{baseUrl}}/\n\nTest steps\n\nSend the request. Check the HTTP status and Content-Type header.\n\nExpected result\n\nHTTP 200; Content-Type includes text/html; HTML body is returned."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  pm.expect($('html body').length).to.equal(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-02: Navigation section destinations",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R2; Positive; Priority: High; Source: TC-04\n\nTest data\n\nGET /; #home, #menu, #combo, #about, #delivery, #location, #contact\n\nTest steps\n\nInspect desktop navigation href values and the corresponding element IDs.\n\nExpected result\n\nAll seven fragment links exist and each resolves to exactly one matching section ID."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  for (const id of ['home','menu','combo','about','delivery','location','contact']) {",
+              "    pm.expect($('header nav a[href=\"#' + id + '\"]').length, id).to.equal(1);",
+              "    pm.expect($('[id=\"' + id + '\"]').length, id).to.equal(1);",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-03: Hero menu shortcut",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R2; Positive; Priority: Medium; Source: TC-05\n\nTest data\n\nGET /; hero link #menu\n\nTest steps\n\nFind the hero section and inspect its menu shortcut href.\n\nExpected result\n\nHero menu shortcut points to #menu and the target section exists."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  pm.expect($('#home a[href=\"#menu\"]').length).to.equal(1);",
+              "  pm.expect($('section#menu').length).to.equal(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-04: Initial mobile navigation state",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R2; Positive; Priority: Medium; Source: TC-06\n\nTest data\n\nGET /; Toggle Navigation Menu\n\nTest steps\n\nFind the labelled mobile navigation toggle and inspect aria-expanded.\n\nExpected result\n\nToggle has an accessible label and aria-expanded=\"false\" in the initial HTML."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  pm.expect($('button[aria-label=\"Toggle Navigation Menu\"]').attr('aria-expanded')).to.equal('false');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-05: Featured burger selection",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R3; Positive; Priority: High; Source: TC-07\n\nTest data\n\nGET /; FORGE CLASSIC, FORGE BOSS, CHICKEN FILLET, HOT & SPICY\n\nTest steps\n\nInspect menu card headings. Count each expected burger name.\n\nExpected result\n\nAll four expected burgers appear once as menu card headings."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const names = ['FORGE CLASSIC','FORGE BOSS','CHICKEN FILLET','HOT & SPICY'];",
+              "  function heading(name) {",
+              "    const match = $('#menu h3').filter((_, el) => $(el).text().trim() === name);",
+              "    pm.expect(match.length, name).to.equal(1);",
+              "    return match;",
+              "  }",
+              "  names.forEach(heading);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-06: Forge Classic price",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R3; Positive; Priority: High; Source: TC-08\n\nTest data\n\nGET /; FORGE CLASSIC, Rs. 650\n\nTest steps\n\nLocate the FORGE CLASSIC card and read its displayed price.\n\nExpected result\n\nThe FORGE CLASSIC card displays Rs. 650."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const names = ['FORGE CLASSIC','FORGE BOSS','CHICKEN FILLET','HOT & SPICY'];",
+              "  function heading(name) {",
+              "    const match = $('#menu h3').filter((_, el) => $(el).text().trim() === name);",
+              "    pm.expect(match.length, name).to.equal(1);",
+              "    return match;",
+              "  }",
+              "  pm.expect(heading('FORGE CLASSIC').next('span').text().trim()).to.equal('Rs. 650');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-07: Forge Boss price",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R3; Positive; Priority: High; Source: TC-09\n\nTest data\n\nGET /; FORGE BOSS, Rs. 950\n\nTest steps\n\nLocate the FORGE BOSS card and read its displayed price.\n\nExpected result\n\nThe FORGE BOSS card displays Rs. 950."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const names = ['FORGE CLASSIC','FORGE BOSS','CHICKEN FILLET','HOT & SPICY'];",
+              "  function heading(name) {",
+              "    const match = $('#menu h3').filter((_, el) => $(el).text().trim() === name);",
+              "    pm.expect(match.length, name).to.equal(1);",
+              "    return match;",
+              "  }",
+              "  pm.expect(heading('FORGE BOSS').next('span').text().trim()).to.equal('Rs. 950');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-08: Full menu control",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R3; Positive; Priority: Medium; Source: TC-10\n\nTest data\n\nGET /; VIEW FULL MENU\n\nTest steps\n\nInspect the menu section for a button with the expected label.\n\nExpected result\n\nA button labelled VIEW FULL MENU is present in the HTML."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  pm.expect($('#menu button').filter((_, el) => $(el).text().trim().startsWith('VIEW FULL MENU')).length).to.equal(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-09: Restaurant order recipient",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R4; Positive; Priority: High; Source: TC-11\n\nTest data\n\nGET /; four burger order links; configured number\n\nTest steps\n\nExtract each card order URL. Compare its host and recipient with the configured restaurant number.\n\nExpected result\n\nAll four links use wa.me and the configured restaurant number."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const names = ['FORGE CLASSIC','FORGE BOSS','CHICKEN FILLET','HOT & SPICY'];",
+              "  function heading(name) {",
+              "    const match = $('#menu h3').filter((_, el) => $(el).text().trim() === name);",
+              "    pm.expect(match.length, name).to.equal(1);",
+              "    return match;",
+              "  }",
+              "  for (const name of names) {",
+              "    const link = heading(name).closest('.group').find('a');",
+              "    pm.expect(link.length, name).to.equal(1);",
+              "    const url = parse(link.attr('href'));",
+              "    pm.expect(url.host).to.equal('wa.me');",
+              "    pm.expect(url.pathname).to.equal('/' + pm.environment.get('recipient'));",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-10: Special character in order message",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R4; Edge case (encoding); Priority: High; Source: TC-12\n\nTest data\n\nGET /; HOT & SPICY, Rs. 530\n\nTest steps\n\nExtract the HOT & SPICY link. Parse and decode its text parameter as a single value.\n\nExpected result\n\nThe decoded message retains HOT & SPICY and Rs. 530, without truncation at the ampersand."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const names = ['FORGE CLASSIC','FORGE BOSS','CHICKEN FILLET','HOT & SPICY'];",
+              "  function heading(name) {",
+              "    const match = $('#menu h3').filter((_, el) => $(el).text().trim() === name);",
+              "    pm.expect(match.length, name).to.equal(1);",
+              "    return match;",
+              "  }",
+              "  function message(link) {",
+              "    const url = parse(link.attr('href'), true);",
+              "    pm.expect(url.hostname).to.equal('wa.me');",
+              "    pm.expect(url.query.text).to.be.a('string');",
+              "    return url.query.text;",
+              "  }",
+              "  const text = message(heading('HOT & SPICY').closest('.group').find('a'));",
+              "  pm.expect(text).to.include('HOT & SPICY').and.match(/Rs\\. 530\\b/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-11: Combo order message",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R4; Positive; Priority: High; Source: TC-13\n\nTest data\n\nGET /; Burger + Fries + Drink\n\nTest steps\n\nExtract the combo WhatsApp URL and decode the message text.\n\nExpected result\n\nThe message includes Burger, Fries and Drink."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  function message(link) {",
+              "    const url = parse(link.attr('href'), true);",
+              "    pm.expect(url.hostname).to.equal('wa.me');",
+              "    pm.expect(url.query.text).to.be.a('string');",
+              "    return url.query.text;",
+              "  }",
+              "  const text = message($('#combo a[href^=\"https://wa.me/\"]'));",
+              "  for (const word of ['Burger','Fries','Drink']) pm.expect(text).to.include(word);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-12: Delivery order message",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R4; Positive; Priority: High; Source: TC-14\n\nTest data\n\nGET /; delivery order link\n\nTest steps\n\nFind the delivery section WhatsApp link. Decode its message text.\n\nExpected result\n\nThe message identifies a delivery order request."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  function message(link) {",
+              "    const url = parse(link.attr('href'), true);",
+              "    pm.expect(url.hostname).to.equal('wa.me');",
+              "    pm.expect(url.query.text).to.be.a('string');",
+              "    return url.query.text;",
+              "  }",
+              "  pm.expect(message($('#delivery a[href^=\"https://wa.me/\"]'))).to.match(/delivery order/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-13: Branch address",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R5; Positive; Priority: Medium; Source: TC-15\n\nTest data\n\nGET /; Main Road, Nowgam\n\nTest steps\n\nFind the location section and inspect its address text.\n\nExpected result\n\nThe address includes Main Road and Nowgam."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  pm.expect($('#location').text()).to.include('Main Road').and.include('Nowgam');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-14: Map directions coordinates",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R5; Positive; Priority: High; Source: TC-16\n\nTest data\n\nGET /; 31.439583,74.282139\n\nTest steps\n\nExtract the directions URL; decode its query and compare the coordinate pair.\n\nExpected result\n\nDirections link contains the exact documented latitude and longitude."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const directions = parse($('#location a[href*=\"google.com/maps\"]').attr('href'), true);",
+              "  pm.expect(directions.query.query).to.equal('31.439583,74.282139');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-15: Embedded location map",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R5; Positive; Priority: Medium; Source: TC-17\n\nTest data\n\nGET /; location iframe; 31.439583,74.282139\n\nTest steps\n\nInspect the location iframe title and source URL. Decode and compare its coordinates.\n\nExpected result\n\nA titled iframe is present and its source contains the documented coordinate pair."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const frame = $('#location iframe');",
+              "  pm.expect(frame.attr('title').trim()).to.not.equal('');",
+              "  pm.expect(parse(frame.attr('src'), true).query.q).to.equal('31.439583,74.282139');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-16: Instagram restaurant profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R5; Positive; Priority: Medium; Source: TC-18\n\nTest data\n\nGET /; FORGE on Instagram\n\nTest steps\n\nFind the labelled Instagram link. Parse its host and profile path.\n\nExpected result\n\nLink identifies a specific restaurant Instagram profile, not just the Instagram home page."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const profile = parse($('a[aria-label=\"FORGE on Instagram\"]').attr('href'));",
+              "  pm.expect(profile.hostname).to.match(/^(www\\.)?instagram\\.com$/);",
+              "  pm.expect(profile.pathname, 'Restaurant profile path').to.match(/^\\/[a-zA-Z0-9._]{1,30}\\/?$/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-17: Hero image availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/images/4.jpg",
+        "description": "R6; Positive; Priority: Medium; Source: TC-19\n\nTest data\n\nGET {{baseUrl}}/images/4.jpg\n\nTest steps\n\nSend the request. Inspect status and Content-Type.\n\nExpected result\n\nHTTP 200 and Content-Type image/jpeg."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('image/jpeg');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-18: Classic product photo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/images/forge-classic.jpg",
+        "description": "R6; Positive; Priority: Medium; Source: TC-20\n\nTest data\n\nGET {{baseUrl}}/images/forge-classic.jpg\n\nTest steps\n\nSend the request. Inspect status and Content-Type.\n\nExpected result\n\nHTTP 200 and Content-Type image/jpeg."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('image/jpeg');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-19: Shared-link preview image",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/",
+        "description": "R6; Positive; Priority: Medium; Source: TC-23\n\nTest data\n\nGET /; og:image (previously /images/hero-burger.jpg)\n\nTest steps\n\nExtract og:image from the home page. Resolve its URL and request the referenced local asset.\n\nExpected result\n\nThe referenced image returns HTTP 200 with an image Content-Type."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function (done) {",
+              "  pm.response.to.have.status(200);",
+              "  const type = pm.response.headers.get('Content-Type').split(';')[0].trim();",
+              "  pm.expect(type).to.equal('text/html');",
+              "  const $ = require('cheerio').load(pm.response.text());",
+              "  const parse = require('url').parse;",
+              "  const image = $('meta[property=\"og:image\"]').attr('content');",
+              "  pm.expect(image).to.be.a('string').and.not.empty;",
+              "  const path = parse(require('url').resolve(pm.variables.get('baseUrl') + '/', image)).path;",
+              "  // Only use the advertised path. Never request the production host.",
+              "  pm.sendRequest(pm.variables.get('baseUrl') + path, (error, response) => {",
+              "    try {",
+              "      pm.expect(error).to.not.exist;",
+              "      pm.expect(response.code, path).to.equal(200);",
+              "      pm.expect(response.headers.get('Content-Type')).to.match(/^image\\//i);",
+              "      done();",
+              "    } catch (failure) { done(failure); }",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC-20: Unknown page handling",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/lab-missing-page-472",
+        "description": "R6; Negative; Priority: Medium; Source: TC-24\n\nTest data\n\nGET {{baseUrl}}/lab-missing-page-472\n\nTest steps\n\nRequest the deliberately nonexistent route and inspect the status.\n\nExpected result\n\nHTTP 404. This expected error counts as a passing test."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(pm.info.requestName, function () {",
+              "  pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

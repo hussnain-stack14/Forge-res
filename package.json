@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "verify": "npm run build && node scripts/verify.mjs",
+    "verify": "node scripts/dashboard.mjs",
     "test:postman": "npm run build && node scripts/verify.mjs postman",
     "test:browser": "npm run build && node scripts/verify.mjs browser"
   },

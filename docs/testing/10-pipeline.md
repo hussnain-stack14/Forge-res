@@ -22,3 +22,13 @@ No vercel.json, linked .vercel directory or pre-existing deployment workflow was
 With owner approval, protect main, disallow direct pushes and require verify before merge. For a gate on the exact production commit, configure Vercel to avoid independent automatic production deployment and run an approved production deployment job only after verify succeeds on main. Scope deployment credentials to a protected environment, never pull requests. Confirm the deployed commit and test rollback in a nonproduction environment first. No production settings or secrets were changed.
 
 Actionlint 1.7.12 returned 0 locally. Hosted execution and artifact upload require an approved push and a matching event. Current TC-16 failure should prevent release.
+
+## Current verification and proposed production gate
+
+CI runs lint and npm run verify. Open reports/index.html in the extracted test-reports archive. The dashboard reads fresh JSON, groups requests by case and compares outcomes with baseline JUnit. Missing results count as blocked. A failed build or suite returns a failing exit code.
+
+GitHub deployment history identifies vercel[bot] production deployments for 8e1498d and e0c41ec before this workflow existed on main. The proposed workflow cannot enforce a Vercel gate by itself.
+
+After owner approval, require verify on protected main, disable independent production publication in Vercel, and test the following design in staging. Add a separate production job with needs: verify, if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main', and environment: production. Require environment reviewers, restrict credentials to that environment and check that the approved SHA is still the main tip. Stage that revision, smoke test it, then promote only the tested deployment. Record its URL and SHA and retain the previous deployment for rollback. Prove a failing staging check prevents promotion before enabling production.
+
+CI verifies changes. Continuous delivery makes a passing main build available for approval. Continuous deployment would promote automatically after all checks. This workflow only packages the release.

@@ -23,10 +23,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium --only-shell
-      - name: Build production site
-        run: npm run build
-      - name: Start local server, wait for readiness, run Newman and Playwright
-        run: node scripts/verify.mjs
+      - run: npm run lint
+      - name: Build, start server, test and report
+        run: npm run verify
       - name: Preserve available test reports
         if: always()
         uses: actions/upload-artifact@v7

@@ -1,0 +1,36 @@
+{
+  "recent": [
+    {
+      "state": "READY",
+      "target": null,
+      "sha": "551b3539285d39ff479846cf890f220f72146c17"
+    },
+    {
+      "state": "READY",
+      "target": "production",
+      "sha": "8e1498db9840acde72d0c51f2a8dd8740f92a02c"
+    },
+    {
+      "state": "READY",
+      "target": "production",
+      "sha": "e0c41ec98bf5690dccbaf174c4e2556a06a085a1"
+    }
+  ],
+  "branch": "main",
+  "production": "8e1498db9840acde72d0c51f2a8dd8740f92a02c",
+  "checked": "2026-12-23T15:37:23.3335268Z",
+  "results": [
+    {
+      "stage": "fault",
+      "sha": "cf4281d534ad3680e160330bd32189ab38a0c616",
+      "githubDeployments": 0,
+      "vercelDeployments": 0
+    },
+    {
+      "stage": "regression",
+      "sha": "61dee5c56428197e4616989f8567e14d457284b4",
+      "githubDeployments": 0,
+      "vercelDeployments": 0
+    }
+  ]
+}

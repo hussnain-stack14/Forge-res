@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Forge-res HTTP acceptance tests" tests="20" time="0.156">
+  <testsuite name="TC-01: Home page availability" id="2a226220-8a5f-4841-a7b3-a9a795eb4588" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.029">
+    <testcase name="TC-01: Home page availability" time="0.029" classname="Tc01HomePageAvailability"/>
+  </testsuite>
+  <testsuite name="TC-02: Navigation section destinations" id="67508521-e5ef-4b85-a4ed-a520e5365a2b" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="TC-02: Navigation section destinations" time="0.009" classname="Tc02NavigationSectionDestinations"/>
+  </testsuite>
+  <testsuite name="TC-03: Hero menu shortcut" id="5bcf69ff-687d-4c53-9d3c-9a7a3ea60300" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="TC-03: Hero menu shortcut" time="0.007" classname="Tc03HeroMenuShortcut"/>
+  </testsuite>
+  <testsuite name="TC-04: Initial mobile navigation state" id="8fb4ff08-a81a-4d31-bbef-f6aaa3bc8510" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="TC-04: Initial mobile navigation state" time="0.008" classname="Tc04InitialMobileNavigationState"/>
+  </testsuite>
+  <testsuite name="TC-05: Featured burger selection" id="7f90014f-eaa5-4779-9f89-e934dc817b79" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="TC-05: Featured burger selection" time="0.007" classname="Tc05FeaturedBurgerSelection"/>
+  </testsuite>
+  <testsuite name="TC-06: Forge Classic price" id="51c5d004-fc4c-4bca-8221-f5caf72f4803" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="TC-06: Forge Classic price" time="0.007" classname="Tc06ForgeClassicPrice"/>
+  </testsuite>
+  <testsuite name="TC-07: Forge Boss price" id="ddb4bc87-01ed-4b9d-a00c-990447d90bf8" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="TC-07: Forge Boss price" time="0.007" classname="Tc07ForgeBossPrice"/>
+  </testsuite>
+  <testsuite name="TC-08: Full menu control" id="c7dd342c-dbef-4175-95f1-d241fb5bba52" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="TC-08: Full menu control" time="0.008" classname="Tc08FullMenuControl"/>
+  </testsuite>
+  <testsuite name="TC-09: Restaurant order recipient" id="8674b0ff-86f4-4073-a20e-668bc04a2dc3" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.018">
+    <testcase name="TC-09: Restaurant order recipient" time="0.018" classname="Tc09RestaurantOrderRecipient"/>
+  </testsuite>
+  <testsuite name="TC-10: Special character in order message" id="8d85f68e-3baf-478c-bed7-1c92d94f3bae" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="TC-10: Special character in order message" time="0.006" classname="Tc10SpecialCharacterInOrderMessage"/>
+  </testsuite>
+  <testsuite name="TC-11: Combo order message" id="9692df70-67d5-4ba6-a52e-e783debfbb4f" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="TC-11: Combo order message" time="0.006" classname="Tc11ComboOrderMessage"/>
+  </testsuite>
+  <testsuite name="TC-12: Delivery order message" id="63c2fd2b-1639-439c-808a-2badcf18c684" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="TC-12: Delivery order message" time="0.005" classname="Tc12DeliveryOrderMessage"/>
+  </testsuite>
+  <testsuite name="TC-13: Branch address" id="381768e7-8d3a-4c84-b961-8f1bf52da335" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="TC-13: Branch address" time="0.006" classname="Tc13BranchAddress"/>
+  </testsuite>
+  <testsuite name="TC-14: Map directions coordinates" id="21549d5c-81f0-4d2d-b359-b11b4149e17c" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="TC-14: Map directions coordinates" time="0.006" classname="Tc14MapDirectionsCoordinates"/>
+  </testsuite>
+  <testsuite name="TC-15: Embedded location map" id="c625eb0d-b620-4731-9fb4-1df2b8061591" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="TC-15: Embedded location map" time="0.005" classname="Tc15EmbeddedLocationMap"/>
+  </testsuite>
+  <testsuite name="TC-16: Instagram restaurant profile" id="76372a4f-d25f-4e93-81e2-4cd3b5f3479a" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="1" errors="0" time="0.005">
+    <testcase name="TC-16: Instagram restaurant profile" time="0.005" classname="Tc16InstagramRestaurantProfile">
+      <failure type="AssertionFailure" message="Restaurant profile path: expected '/' to match /^\/[a-zA-Z0-9._]{1,30}\/?$/">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ad0ffaee-c396-471c-8a46-0678c0f8bfeb.]]>
+        <![CDATA[Collection name: Forge-res HTTP acceptance tests.]]>
+        <![CDATA[Request name: TC-16: Instagram restaurant profile.]]>
+        <![CDATA[Test description: TC-16: Instagram restaurant profile.]]>
+        <![CDATA[Error message: Restaurant profile path: expected '/' to match /^\/[a-zA-Z0-9._]{1,30}\/?$/.]]>
+        <![CDATA[Stacktrace: AssertionError: Restaurant profile path: expected '/' to match /^\/[a-zA-Z0-9._]{1,30}\/?$/
+   at Object.eval sandbox-script.js:1:16).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="TC-17: Hero image availability" id="34b5a368-f28d-4d8f-8ff2-040eb5027f38" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="TC-17: Hero image availability" time="0.005" classname="Tc17HeroImageAvailability"/>
+  </testsuite>
+  <testsuite name="TC-18: Classic product photo" id="de65178c-6c10-422e-8e8a-0df3ec4da033" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="TC-18: Classic product photo" time="0.003" classname="Tc18ClassicProductPhoto"/>
+  </testsuite>
+  <testsuite name="TC-19: Shared-link preview image" id="d06691b7-5aaf-440a-afda-cca02a06dbab" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="TC-19: Shared-link preview image" time="0.002" classname="Tc19SharedLinkPreviewImage"/>
+  </testsuite>
+  <testsuite name="TC-20: Unknown page handling" id="5a0ddddc-5226-4704-a23c-6ecfeae2d16f" timestamp="2026-12-23T14:54:44.172Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="TC-20: Unknown page handling" time="0.007" classname="Tc20UnknownPageHandling"/>
+  </testsuite>
+</testsuites>

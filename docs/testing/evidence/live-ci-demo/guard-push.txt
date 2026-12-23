@@ -1,0 +1,7 @@
+remote: 
+remote: Create a pull request for 'demo/forge-price-ci' on GitHub by visiting:        
+remote:      https://github.com/hussnain-stack14/Forge-res/pull/new/demo/forge-price-ci        
+remote: 
+To https://github.com/hussnain-stack14/Forge-res.git
+ * [new branch]      demo/forge-price-ci -> demo/forge-price-ci
+branch 'demo/forge-price-ci' set up to track 'origin/demo/forge-price-ci'.

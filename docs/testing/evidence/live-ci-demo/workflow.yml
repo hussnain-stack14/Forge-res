@@ -1,0 +1,45 @@
+name: Forge quality gate
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run lint
+      - name: Build, start server, test and report
+        run: npm run verify
+      - name: Preserve available test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: reports/
+          if-no-files-found: warn
+      - name: Package tested Next.js build
+        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: tar --exclude=.next/cache -czf forge-release.tar.gz .next public package.json package-lock.json next.config.mjs
+      - name: Upload release
+        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: forge-release
+          path: forge-release.tar.gz
+          if-no-files-found: error

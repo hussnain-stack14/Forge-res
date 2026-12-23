@@ -53,6 +53,20 @@ const count = (status,index=2)=>rows.filter(r=>r[index]===status).length;
 const rate = index=>(100*count("Passed",index)/rows.length).toFixed(1)+"%";
 const links = ["html/index.html","newman.json","browser.json","newman.xml","browser.xml"].filter(f=>existsSync("reports/"+f));
 const defects = rows.filter(r=>r[5]==="Failed"||r[2]==="Failed");
+// Include the archived teaching runs only when the evidence is present.
+const demo = "docs/testing/evidence/live-ci-demo";
+function liveComparison() {
+  if (!existsSync(demo+"/summary.json")) return "";
+  const runs = json(demo+"/summary.json");
+  return `<h2>Live CI demonstration · 23 December 2026</h2>
+  <p>PR #1 provides the starting point. PR #2 introduced and restored the price.
+  Each run failed verification. <a href="../${demo}/index.html">Open evidence</a></p>
+  <article><table><tr><th>Run</th><th>Commit</th><th>TC-06</th><th>Passed</th><th>Failures</th></tr>
+  ${runs.map(run=>`<tr><td>${esc(run.stage)}</td><td>${esc(run.sha.slice(0,7))}</td>
+    <td class="${run.price==="Passed"?"Passed":"Failed"}">${esc(run.price)}</td>
+    <td>${esc(run.passed)}/25 (${esc(run.rate)})</td><td>${esc(run.failed.join(", "))}</td></tr>`).join("")}
+  </table></article>`;
+}
 writeFileSync("reports/index.html",`<!doctype html><meta charset="utf-8"><title>Forge | Test report</title>
 <style>body{margin:4% auto;width:92%;max-width:1300px;background:#f3f5f8;color:#152c40;font:16px/1.5 system-ui}
 header{background:#122d42;color:white;padding:28px;border-radius:14px}h1{margin:6px 0}strong{color:#ffc477}
@@ -62,6 +76,7 @@ table{border-collapse:collapse;background:white;width:100%;font-size:14px}td,th{
 <h1><strong>${rate(2)}</strong> passed &nbsp; ${rows.length} cases</h1>
 ${["Passed","Failed","Skipped","Blocked"].map(s=>s+" "+count(s)).join(" &nbsp; / &nbsp; ")}
 <br>Baseline ${rate(5)} → Current regression ${rate(2)} &nbsp; · &nbsp; ${build?"Build failed":exit?"Verification failed":"Verification completed"}</header>
+${liveComparison()}
 <h2>Defect review</h2>${defects.map(r=>esc(r[0]==="Playwright"?r[1]:r[0])+" — "+(r[2]==="Passed"?"Fixed on retest":r[2]==="Failed"?"Open":"Awaiting retest")).join("<br>")}
 <p>${links.map(f=>'<a href="'+f+'">'+f+'</a>').join("")}</p>
 <article><table><tr><th>Case</th><th>Expected</th><th>Current</th><th>Observed</th><th>ms</th><th>Baseline</th></tr>

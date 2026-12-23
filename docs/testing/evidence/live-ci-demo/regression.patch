@@ -1,0 +1,13 @@
+diff --git a/src/components/MenuSection.jsx b/src/components/MenuSection.jsx
+index bbd9447..11d994a 100644
+--- a/src/components/MenuSection.jsx
++++ b/src/components/MenuSection.jsx
+@@ -9,7 +9,7 @@ const burgersData = [
+     image: "/images/forge-classic.jpg",
+     title: "FORGE CLASSIC",
+     description: "Single smashed patty, cheese, lettuce, special sauce.",
+-    price: "Rs. 850",
++    price: "Rs. 650",
+     tag: "BESTSELLER",
+     category: "burgers",
+   },

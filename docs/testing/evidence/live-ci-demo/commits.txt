@@ -1,0 +1,3 @@
+61dee5c fix: restore correct Forge Classic price
+cf4281d demo: introduce incorrect Forge Classic price
+ff065fe ci: block Vercel deployments for isolated price demonstration

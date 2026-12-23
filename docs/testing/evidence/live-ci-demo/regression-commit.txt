@@ -1,0 +1,9 @@
+[demo/forge-price-ci 61dee5c] fix: restore correct Forge Classic price
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit 61dee5c56428197e4616989f8567e14d457284b4
+Author:     Hussnain Ali <hussnain.stack@gmail.com>
+AuthorDate: Wed Dec 23 20:34:27 2026 +0500
+Commit:     Hussnain Ali <hussnain.stack@gmail.com>
+CommitDate: Wed Dec 23 20:34:27 2026 +0500
+
+    fix: restore correct Forge Classic price

@@ -1,0 +1,3 @@
+ next.config.mjs | 5 +++++
+ vercel.json     | 4 ++++
+ 2 files changed, 9 insertions(+)

@@ -1,0 +1,164 @@
+
+> forge@0.1.0 verify
+> node scripts/dashboard.mjs
+
+
+> forge@0.1.0 build
+> next build
+
+▲ Next.js 16.3.4 (Turbopack)
+✓ Running next.config.mjs took 53ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+  Finished TypeScript in 2ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 1603ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+▲ Next.js 16.3.4
+- Local:         http://127.0.0.1:3174
+- Network:       http://127.0.0.1:3174
+✓ Ready in 488ms
+✓ Running next.config.mjs took 52ms
+Ready at http://127.0.0.1:3174
+(node:24720) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Forge-res HTTP acceptance tests
+
+→ TC-01: Home page availability
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 103ms]
+  √  TC-01: Home page availability
+
+→ TC-02: Navigation section destinations
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 12ms]
+  √  TC-02: Navigation section destinations
+
+→ TC-03: Hero menu shortcut
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 12ms]
+  √  TC-03: Hero menu shortcut
+
+→ TC-04: Initial mobile navigation state
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 11ms]
+  √  TC-04: Initial mobile navigation state
+
+→ TC-05: Featured burger selection
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 9ms]
+  √  TC-05: Featured burger selection
+
+→ TC-06: Forge Classic price
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 21ms]
+  √  TC-06: Forge Classic price
+
+→ TC-07: Forge Boss price
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 22ms]
+  √  TC-07: Forge Boss price
+
+→ TC-08: Full menu control
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 11ms]
+  √  TC-08: Full menu control
+
+→ TC-09: Restaurant order recipient
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 13ms]
+  √  TC-09: Restaurant order recipient
+
+→ TC-10: Special character in order message
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 13ms]
+  √  TC-10: Special character in order message
+
+→ TC-11: Combo order message
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 16ms]
+  √  TC-11: Combo order message
+
+→ TC-12: Delivery order message
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 18ms]
+  √  TC-12: Delivery order message
+
+→ TC-13: Branch address
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 13ms]
+  √  TC-13: Branch address
+
+→ TC-14: Map directions coordinates
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 13ms]
+  √  TC-14: Map directions coordinates
+
+→ TC-15: Embedded location map
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 18ms]
+  √  TC-15: Embedded location map
+
+→ TC-16: Instagram restaurant profile
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 21ms]
+  1. TC-16: Instagram restaurant profile
+
+→ TC-17: Hero image availability
+  GET http://127.0.0.1:3174/images/4.jpg [200 OK, 182.26kB, 14ms]
+  √  TC-17: Hero image availability
+
+→ TC-18: Classic product photo
+  GET http://127.0.0.1:3174/images/forge-classic.jpg [200 OK, 351.1kB, 13ms]
+  √  TC-18: Classic product photo
+
+→ TC-19: Shared-link preview image
+  GET http://127.0.0.1:3174/ [200 OK, 99.14kB, 19ms]
+  GET http://127.0.0.1:3174/images/4.jpg [200 OK, 182.26kB, 10ms]
+  √  TC-19: Shared-link preview image
+
+→ TC-20: Unknown page handling
+  GET http://127.0.0.1:3174/lab-missing-page-472 [404 Not Found, 11.07kB, 27ms]
+  √  TC-20: Unknown page handling
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                21 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                20 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                20 │                1 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2.7s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 2.4MB (approx)                            │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 19ms [min: 9ms, max: 103ms, s.d.: 19ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                      [39m
+[90m    [39m[90m                [39m[90m                                                                             [39m
+ 1.  AssertionError  TC-16: Instagram restaurant profile                                         
+                     Restaurant profile path: expected '/' to match /^\/[a-zA-Z0-9._]{1,30}\/?$/ 
+                     at assertion:0 in test-script                                               
+                     inside "TC-16: Instagram restaurant profile"                                
+Newman exit 1
+
+Running 5 tests using 1 worker
+
+(node:7196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\browser\restaurant.spec.mjs:14:1 › Desktop navigation reaches the location section (2.0s)
+  ok 2 tests\browser\restaurant.spec.mjs:20:1 › Hero shortcut scrolls to the featured burgers (1.4s)
+  ok 3 tests\browser\restaurant.spec.mjs:26:1 › Full menu opens with burgers and sides and closes (1.4s)
+  ok 4 tests\browser\restaurant.spec.mjs:37:1 › Spicy burger opens a locally intercepted order in a new tab (1.2s)
+  ok 5 tests\browser\restaurant.spec.mjs:50:3 › Mobile › Drawer toggles and closes after selecting delivery (2.0s)
+
+  5 passed (9.3s)
+Playwright exit 0
+reports/index.html 96.0%

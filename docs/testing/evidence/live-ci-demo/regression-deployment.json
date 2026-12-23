@@ -1,0 +1,13 @@
+{
+  "github": [],
+  "checked": "2026-12-23T15:35:23.7436677Z",
+  "vercel": [],
+  "checks": {
+    "name": "verify",
+    "status": "in_progress",
+    "conclusion": null,
+    "title": null
+  },
+  "statuses": null,
+  "sha": "61dee5c56428197e4616989f8567e14d457284b4"
+}

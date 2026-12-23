@@ -1,0 +1,14 @@
+<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="6.180942999999999">
+<testsuite name="restaurant.spec.mjs" timestamp="2026-12-23T15:36:15.583Z" hostname="" tests="5" failures="0" skipped="0" time="5.254" errors="0">
+<testcase name="Desktop navigation reaches the location section" classname="restaurant.spec.mjs" time="1.619">
+</testcase>
+<testcase name="Hero shortcut scrolls to the featured burgers" classname="restaurant.spec.mjs" time="0.743">
+</testcase>
+<testcase name="Full menu opens with burgers and sides and closes" classname="restaurant.spec.mjs" time="0.713">
+</testcase>
+<testcase name="Spicy burger opens a locally intercepted order in a new tab" classname="restaurant.spec.mjs" time="0.59">
+</testcase>
+<testcase name="Mobile › Drawer toggles and closes after selecting delivery" classname="restaurant.spec.mjs" time="1.589">
+</testcase>
+</testsuite>
+</testsuites>

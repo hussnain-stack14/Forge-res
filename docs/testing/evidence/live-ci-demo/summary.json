@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "baseline",
+    "sha": "551b3539285d39ff479846cf890f220f72146c17",
+    "url": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51361291815",
+    "http": 19,
+    "browser": 5,
+    "passed": 24,
+    "failed": [
+      "TC-16"
+    ],
+    "rate": "96%",
+    "price": "Passed",
+    "time": "2026-12-23T14:54:44.172Z"
+  },
+  {
+    "stage": "fault",
+    "sha": "cf4281d534ad3680e160330bd32189ab38a0c616",
+    "url": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51369732064",
+    "http": 18,
+    "browser": 5,
+    "passed": 23,
+    "failed": [
+      "TC-06",
+      "TC-16"
+    ],
+    "rate": "92%",
+    "price": "Failed",
+    "time": "2026-12-23T15:33:30.449Z",
+    "artifact": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51369732064/artifacts/17678226642"
+  },
+  {
+    "stage": "regression",
+    "sha": "61dee5c56428197e4616989f8567e14d457284b4",
+    "url": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51370360804",
+    "http": 19,
+    "browser": 5,
+    "passed": 24,
+    "failed": [
+      "TC-16"
+    ],
+    "rate": "96%",
+    "price": "Passed",
+    "time": "2026-12-23T15:36:13.787Z",
+    "artifact": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51370360804/artifacts/17679151491"
+  }
+]

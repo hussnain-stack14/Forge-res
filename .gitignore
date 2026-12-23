@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/reports/
+# The original Word file contains a private library link.
+/docs/testing/Forge-res_20_Test_Cases.docx

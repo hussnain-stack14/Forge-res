@@ -1,0 +1,384 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.24.0/x64/bin/node",
+      "/home/runner/work/Forge-res/Forge-res/node_modules/@playwright/test/cli.js",
+      "test"
+    ],
+    "configFile": "/home/runner/work/Forge-res/Forge-res/playwright.config.mjs",
+    "rootDir": "/home/runner/work/Forge-res/Forge-res/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/hussnain-stack14/Forge-res/commit/d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+        "commitHash": "d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+        "prHref": "https://github.com/hussnain-stack14/Forge-res/pull/2",
+        "prTitle": "CI demonstration of Forge Classic price detection and recovery",
+        "prBaseHash": "551b3539285d39ff479846cf890f220f72146c17",
+        "buildHref": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51370360804"
+      },
+      "gitCommit": {
+        "shortHash": "d30aa4e",
+        "hash": "d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+        "subject": "Merge 61dee5c56428197e4616989f8567e14d457284b4 into 551b3539285d39ff479846cf890f220f72146c17",
+        "body": "Merge 61dee5c56428197e4616989f8567e14d457284b4 into 551b3539285d39ff479846cf890f220f72146c17\n",
+        "author": {
+          "name": "Hussnain Ali",
+          "email": "hussnain.stack@gmail.com",
+          "time": 1798040075000
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "time": 1798040075000
+        },
+        "branch": "HEAD"
+      },
+      "gitDiff": "diff --git a/next.config.mjs b/next.config.mjs\nindex 690d2d0..fca9c18 100644\n--- a/next.config.mjs\n+++ b/next.config.mjs\n@@ -1,3 +1,8 @@\n+// Fail closed if a Vercel build is requested outside the Git integration.\n+if (process.env.VERCEL === '1' && process.env.VERCEL_GIT_COMMIT_REF === 'demo/forge-price-ci') {\n+  throw new Error('This CI demonstration branch must never deploy.');\n+}\n+\n /** @type {import('next').NextConfig} */\n const nextConfig = {\n   /* config options here */\ndiff --git a/vercel.json b/vercel.json\nnew file mode 100644\nindex 0000000..677589f\n--- /dev/null\n+++ b/vercel.json\n@@ -0,0 +1,4 @@\n+{\n+  \"$schema\": \"https://openapi.vercel.sh/vercel.json\",\n+  \"git\": { \"deploymentEnabled\": { \"demo/forge-price-ci\": false } }\n+}",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Forge-res/Forge-res/reports/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/hussnain-stack14/Forge-res/commit/d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+            "commitHash": "d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+            "prHref": "https://github.com/hussnain-stack14/Forge-res/pull/2",
+            "prTitle": "CI demonstration of Forge Classic price detection and recovery",
+            "prBaseHash": "551b3539285d39ff479846cf890f220f72146c17",
+            "buildHref": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51370360804"
+          },
+          "gitCommit": {
+            "shortHash": "d30aa4e",
+            "hash": "d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+            "subject": "Merge 61dee5c56428197e4616989f8567e14d457284b4 into 551b3539285d39ff479846cf890f220f72146c17",
+            "body": "Merge 61dee5c56428197e4616989f8567e14d457284b4 into 551b3539285d39ff479846cf890f220f72146c17\n",
+            "author": {
+              "name": "Hussnain Ali",
+              "email": "hussnain.stack@gmail.com",
+              "time": 1798040075000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1798040075000
+            },
+            "branch": "HEAD"
+          },
+          "gitDiff": "diff --git a/next.config.mjs b/next.config.mjs\nindex 690d2d0..fca9c18 100644\n--- a/next.config.mjs\n+++ b/next.config.mjs\n@@ -1,3 +1,8 @@\n+// Fail closed if a Vercel build is requested outside the Git integration.\n+if (process.env.VERCEL === '1' && process.env.VERCEL_GIT_COMMIT_REF === 'demo/forge-price-ci') {\n+  throw new Error('This CI demonstration branch must never deploy.');\n+}\n+\n /** @type {import('next').NextConfig} */\n const nextConfig = {\n   /* config options here */\ndiff --git a/vercel.json b/vercel.json\nnew file mode 100644\nindex 0000000..677589f\n--- /dev/null\n+++ b/vercel.json\n@@ -0,0 +1,4 @@\n+{\n+  \"$schema\": \"https://openapi.vercel.sh/vercel.json\",\n+  \"git\": { \"deploymentEnabled\": { \"demo/forge-price-ci\": false } }\n+}",
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/runner/work/Forge-res/Forge-res/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/Forge-res/Forge-res/reports/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/hussnain-stack14/Forge-res/commit/d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+            "commitHash": "d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+            "prHref": "https://github.com/hussnain-stack14/Forge-res/pull/2",
+            "prTitle": "CI demonstration of Forge Classic price detection and recovery",
+            "prBaseHash": "551b3539285d39ff479846cf890f220f72146c17",
+            "buildHref": "https://github.com/hussnain-stack14/Forge-res/actions/runs/51370360804"
+          },
+          "gitCommit": {
+            "shortHash": "d30aa4e",
+            "hash": "d30aa4eb5cd93105a3b347bf9c72e585cac156d6",
+            "subject": "Merge 61dee5c56428197e4616989f8567e14d457284b4 into 551b3539285d39ff479846cf890f220f72146c17",
+            "body": "Merge 61dee5c56428197e4616989f8567e14d457284b4 into 551b3539285d39ff479846cf890f220f72146c17\n",
+            "author": {
+              "name": "Hussnain Ali",
+              "email": "hussnain.stack@gmail.com",
+              "time": 1798040075000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1798040075000
+            },
+            "branch": "HEAD"
+          },
+          "gitDiff": "diff --git a/next.config.mjs b/next.config.mjs\nindex 690d2d0..fca9c18 100644\n--- a/next.config.mjs\n+++ b/next.config.mjs\n@@ -1,3 +1,8 @@\n+// Fail closed if a Vercel build is requested outside the Git integration.\n+if (process.env.VERCEL === '1' && process.env.VERCEL_GIT_COMMIT_REF === 'demo/forge-price-ci') {\n+  throw new Error('This CI demonstration branch must never deploy.');\n+}\n+\n /** @type {import('next').NextConfig} */\n const nextConfig = {\n   /* config options here */\ndiff --git a/vercel.json b/vercel.json\nnew file mode 100644\nindex 0000000..677589f\n--- /dev/null\n+++ b/vercel.json\n@@ -0,0 +1,4 @@\n+{\n+  \"$schema\": \"https://openapi.vercel.sh/vercel.json\",\n+  \"git\": { \"deploymentEnabled\": { \"demo/forge-price-ci\": false } }\n+}",
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/runner/work/Forge-res/Forge-res/tests/browser",
+        "snapshotDir": "/home/runner/work/Forge-res/Forge-res/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3174",
+          "serviceWorkers": "block",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "reports/html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/browser.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "reports/browser.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "restaurant.spec.mjs",
+      "file": "restaurant.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Desktop navigation reaches the location section",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T15:36:15.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7f6c14d1772afb198f09-458dc2f758c4b8844602",
+          "file": "restaurant.spec.mjs",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "Hero shortcut scrolls to the featured burgers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 743,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T15:36:17.705Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7f6c14d1772afb198f09-8f0ade280d5832e59524",
+          "file": "restaurant.spec.mjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "Full menu opens with burgers and sides and closes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T15:36:18.453Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7f6c14d1772afb198f09-db3e283aac378559b330",
+          "file": "restaurant.spec.mjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "Spicy burger opens a locally intercepted order in a new tab",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 590,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-23T15:36:19.170Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7f6c14d1772afb198f09-3f298168fdde9d0998fe",
+          "file": "restaurant.spec.mjs",
+          "line": 37,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Mobile",
+          "file": "restaurant.spec.mjs",
+          "line": 48,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Drawer toggles and closes after selecting delivery",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1589,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-23T15:36:19.764Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7f6c14d1772afb198f09-fb4e40e498ee06d9b95b",
+              "file": "restaurant.spec.mjs",
+              "line": 50,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-23T15:36:15.221Z",
+    "duration": 6180.942999999999,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -29,7 +29,7 @@ export const metadata = {
   openGraph: {
     title: "FORGE. | Smashed to Perfection",
     description: "Premium dark cinematic smashed burgers. Fresh, hot, and packed with bold flavors.",
-    images: ["/images/hero-burger.jpg"],
+    images: ["/images/4.jpg"],
   },
 };
 

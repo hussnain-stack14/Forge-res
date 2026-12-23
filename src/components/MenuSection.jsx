@@ -9,7 +9,7 @@ const burgersData = [
     image: "/images/forge-classic.jpg",
     title: "FORGE CLASSIC",
     description: "Single smashed patty, cheese, lettuce, special sauce.",
-    price: "Rs. 850",
+    price: "Rs. 650",
     tag: "BESTSELLER",
     category: "burgers",
   },
